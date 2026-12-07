@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f7f2e8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#171310" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="아침 현황판">
+<meta name="description" content="팡팡팡 오피스 · 오늘의 날씨·일정·시세를 한눈에 보는 아침 현황판">
+<link rel="apple-touch-icon" href="./banner.png">
+<title>팡팡팡 오피스 · 아침 현황판 · 2026년 12월 7일 (월)</title>
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  :root{
+    --bg:#f7f2e8; --bg-1:#fdf8ee; --bg-2:#f0e9d9;
+    --card:#ffffff; --soft:#faf7f1; --line:#ece2d2; --line-strong:#ddd1bd;
+    --ink:#2b241c; --ink-2:#5b5245; --muted:#8d8374;
+    --grass:#7cb342; --grass-d:#4a7f26; --grass-soft:#eef7e1;
+    --blue:#3b70c4; --blue-soft:#eef3fd;
+    --rose:#b8417f; --rose-soft:#fdeff6;
+    --mint:#2f7d5a; --mint-soft:#e9f5ef;
+    --sand:#a1701f; --sand-soft:#fdf3e2;
+    --up:#d8352a; --down:#1f6fd0; --warn:#b0620f; --warn-soft:#fdf0dc;
+    --g-weather:linear-gradient(160deg,#f3f7ff 0%,#e9f0fd 55%,#e3ecfd 100%);
+    --g-schedule:linear-gradient(160deg,#fff3f9 0%,#fdeaf4 55%,#fbe2ef 100%);
+    --g-market:linear-gradient(160deg,#eefaf3 0%,#e6f5ec 55%,#e1f1e9 100%);
+    --g-extra:linear-gradient(160deg,#fff9ed 0%,#fdf2de 55%,#fbeed6 100%);
+    --card-brd:rgba(255,255,255,.75);
+    --shadow:0 1px 2px rgba(60,45,25,.05), 0 14px 30px -22px rgba(60,45,25,.45);
+    --shadow-soft:0 1px 2px rgba(60,45,25,.04), 0 8px 20px -16px rgba(60,45,25,.4);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#171310; --bg-1:#1e1915; --bg-2:#120f0c;
+      --card:#221c16; --soft:#2a231c; --line:#362d24; --line-strong:#453a2e;
+      --ink:#f5ede1; --ink-2:#cfc4b4; --muted:#9d9080;
+      --grass:#9ccf63; --grass-d:#b6e07f; --grass-soft:#2a3620;
+      --blue:#8fb4f5; --blue-soft:#1e2a3d;
+      --rose:#f194c1; --rose-soft:#37202c;
+      --mint:#7fd0a8; --mint-soft:#1b2f27;
+      --sand:#e0b264; --sand-soft:#33281a;
+      --up:#ff8478; --down:#8fb8f8; --warn:#f0bf74; --warn-soft:#3a2c17;
+      --g-weather:linear-gradient(160deg,#1c2532 0%,#1a2231 100%);
+      --g-schedule:linear-gradient(160deg,#2a1d25 0%,#241a21 100%);
+      --g-market:linear-gradient(160deg,#1a2a23 0%,#18251f 100%);
+      --g-extra:linear-gradient(160deg,#2b2418 0%,#251f15 100%);
+      --card-brd:rgba(255,255,255,.06);
+      --shadow:0 1px 2px rgba(0,0,0,.4), 0 16px 34px -24px rgba(0,0,0,.9);
+      --shadow-soft:0 1px 2px rgba(0,0,0,.35), 0 10px 22px -18px rgba(0,0,0,.8);
+    }
+  }
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+    background:
+      radial-gradient(900px 420px at 84% -6%, var(--bg-1) 0%, transparent 62%),
+      radial-gradient(700px 400px at 6% 4%, var(--bg-2) 0%, transparent 58%),
+      var(--bg);
+    background-attachment:fixed;
+    color:var(--ink); line-height:1.5; -webkit-font-smoothing:antialiased;
+    padding:max(16px, env(safe-area-inset-top)) 14px calc(104px + env(safe-area-inset-bottom));
+    word-break:keep-all; overflow-wrap:break-word;
+  }
+  .wrap{max-width:760px;margin:0 auto}
+  @media(min-width:900px){.wrap{max-width:1000px}}
+
+  /* ── header ── */
+  .top{display:flex;align-items:center;gap:10px;margin:2px 2px 16px}
+  .brand{display:flex;align-items:center;gap:10px;min-width:0}
+  .mark{
+    flex:0 0 auto;width:38px;height:38px;border-radius:13px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:19px;font-weight:800;color:#fff;line-height:1;
+    background:linear-gradient(150deg,#96cd60 0%,#78b03c 55%,#67a130 100%);
+    box-shadow:0 6px 14px -6px rgba(104,160,50,.85), inset 0 1px 0 rgba(255,255,255,.45);
+    padding-bottom:2px;
+  }
+  h1{font-size:clamp(18px,5vw,21px);font-weight:800;letter-spacing:-.03em;margin:0;line-height:1.2}
+  .brand p{font-size:11px;color:var(--muted);font-weight:700;margin:2px 0 0;letter-spacing:.01em}
+  .live{
+    margin-left:auto;flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;
+    font-size:11px;font-weight:800;letter-spacing:.03em;color:var(--ink-2);
+    background:var(--card);border:1px solid var(--line);
+    padding:7px 11px;border-radius:999px;box-shadow:var(--shadow-soft);
+    white-space:nowrap;
+  }
+  .live i{width:7px;height:7px;border-radius:50%;background:#4ec26a;box-shadow:0 0 0 3px rgba(78,194,106,.18);animation:pulse 2.4s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+
+  /* ── hero ── */
+  .hero{position:relative;border-radius:26px;overflow:hidden;background:var(--bg-2);box-shadow:var(--shadow);border:1px solid var(--card-brd)}
+  .hero img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:58% center}
+  @media(min-width:640px){.hero img{aspect-ratio:2/1;object-position:center 52%}}
+  .bubble{
+    position:absolute;top:14px;left:14px;max-width:60%;
+    background:rgba(255,255,255,.96);border-radius:16px;padding:10px 12px 11px;
+    box-shadow:0 10px 22px -14px rgba(60,40,20,.6), 0 1px 2px rgba(60,40,20,.12);
+    backdrop-filter:blur(6px);
+  }
+  .bubble::after{
+    content:"";position:absolute;left:18px;bottom:-5px;width:11px;height:11px;
+    background:rgba(255,255,255,.96);transform:rotate(45deg);border-radius:2px;
+  }
+  .bub-top{display:flex;align-items:center;gap:5px;margin-bottom:5px}
+  .bub-mark{
+    width:16px;height:16px;border-radius:5px;display:flex;align-items:center;justify-content:center;
+    font-size:10px;font-weight:800;color:#fff;background:linear-gradient(150deg,#96cd60,#6ba62f);padding-bottom:1px;
+  }
+  .bub-top b{font-size:11px;font-weight:800;color:#4a7f26;letter-spacing:-.01em}
+  .bubble p{margin:0;font-size:13.5px;line-height:1.38;font-weight:800;color:#2b241c;letter-spacing:-.02em}
+  @media(min-width:640px){.bubble{max-width:46%;padding:13px 15px}.bubble p{font-size:15px}}
+  .hero-tag{
+    position:absolute;right:12px;bottom:12px;font-size:10px;font-weight:800;color:#5b5245;
+    background:rgba(255,255,255,.82);padding:5px 9px;border-radius:999px;backdrop-filter:blur(6px);
+  }
+
+  /* ── summary strip ── */
+  .summary{
+    display:grid;grid-template-columns:repeat(4,1fr);
+    background:var(--card);border:1px solid var(--line);border-radius:22px;
+    box-shadow:var(--shadow);margin-top:13px;overflow:hidden;
+  }
+  .sum{padding:13px 4px 12px;text-align:center;border-left:1px solid var(--line);min-width:0}
+  .sum:first-child{border-left:0}
+  .sum .v{font-size:clamp(13px,4vw,18px);font-weight:800;letter-spacing:-.03em;line-height:1.15;white-space:nowrap}
+  .sum .l{font-size:10px;color:var(--muted);font-weight:700;margin-top:3px;letter-spacing:-.01em;white-space:nowrap}
+  .sum.s1 .v{color:var(--blue)}
+  .sum.s2 .v{color:var(--rose)}
+  .sum.s3 .v{color:var(--mint)}
+  .sum.s4 .v{color:var(--up)}
+
+  /* ── cards ── */
+  .cards{display:grid;grid-template-columns:1fr;gap:12px;margin-top:13px}
+  @media(min-width:520px){.cards{grid-template-columns:1fr 1fr;gap:14px}}
+  @media(min-width:900px){.cards{grid-template-columns:1fr 1fr}}
+  .card{
+    position:relative;display:flex;flex-direction:column;gap:10px;
+    border-radius:24px;padding:15px 15px 14px;
+    border:1px solid var(--card-brd);box-shadow:var(--shadow);
+  }
+  .c-weather{background:var(--g-weather)}
+  .c-schedule{background:var(--g-schedule)}
+  .c-market{background:var(--g-market)}
+  .c-extra{background:var(--g-extra)}
+  .card-h{display:flex;align-items:center;gap:7px;min-width:0}
+  .card-h .em{font-size:15px;line-height:1}
+  .card-h .tt{font-size:14.5px;font-weight:800;letter-spacing:-.025em;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .badge{
+    margin-left:auto;flex:0 0 auto;font-size:10px;font-weight:800;letter-spacing:-.01em;
+    padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.9);color:var(--muted);border:1px solid rgba(255,255,255,.9);
+  }
+  @media (prefers-color-scheme: dark){.badge{background:rgba(0,0,0,.28);border-color:rgba(255,255,255,.08);color:var(--ink-2)}}
+  .badge.warn{color:var(--warn);background:var(--warn-soft);border-color:transparent}
+  .badge.blue{color:var(--blue);background:var(--blue-soft);border-color:transparent}
+  .badge.rose{color:var(--rose);background:var(--rose-soft);border-color:transparent}
+  .badge.mint{color:var(--mint);background:var(--mint-soft);border-color:transparent}
+  .badge.sand{color:var(--sand);background:var(--sand-soft);border-color:transparent}
+  .card-b{flex:1;display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--ink-2)}
+  .row{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+  .row .k{font-size:11.5px;color:var(--muted);font-weight:700}
+  .row .v{font-size:12.5px;font-weight:800;color:var(--ink);white-space:nowrap;letter-spacing:-.02em}
+  .row .v.up{color:var(--up)}
+  .row .v.dn{color:var(--down)}
+  .card-b .line{font-size:11.5px;color:var(--muted);line-height:1.5}
+  .card-b .line b{color:var(--ink-2);font-weight:800}
+
+  /* ── 미국증시 미니 타일 ── */
+  .us-block{margin-top:3px;padding-top:9px;border-top:1px dashed var(--line-strong)}
+  .us-h{display:flex;align-items:center;gap:5px;font-size:10px;font-weight:800;color:var(--ink-2);letter-spacing:-.01em;margin-bottom:6px}
+  .us-h .flag{font-size:11px;line-height:1}
+  .us-h .seg2{margin-left:auto;font-size:9px;font-weight:800;color:var(--muted);background:rgba(255,255,255,.66);border:1px solid rgba(255,255,255,.9);border-radius:6px;padding:1.5px 6px;letter-spacing:0;white-space:nowrap}
+  .us-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+  .us-t{background:rgba(255,255,255,.66);border:1px solid rgba(255,255,255,.9);border-radius:11px;padding:6px 8px 7px;min-width:0}
+  .us-t .k{font-size:9.5px;font-weight:800;color:var(--muted);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .us-t .p{font-size:12.5px;font-weight:800;color:var(--ink);letter-spacing:-.025em;line-height:1.3;white-space:nowrap}
+  .us-t .c{font-size:10px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+  .us-t .c.up{color:var(--up)}
+  .us-t .c.dn{color:var(--down)}
+  @media (prefers-color-scheme: dark){
+    .us-h .seg2{background:rgba(0,0,0,.26);border-color:rgba(255,255,255,.07)}
+    .us-t{background:rgba(0,0,0,.24);border-color:rgba(255,255,255,.07)}
+  }
+  .btn{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;
+    border:0;border-radius:999px;padding:11px 15px;color:#fff;
+    font-family:inherit;font-size:12.5px;font-weight:800;letter-spacing:-.01em;
+    cursor:pointer;transition:transform .12s ease, filter .15s ease;
+    box-shadow:0 8px 16px -12px rgba(40,25,10,.9);
+  }
+  .btn:active{transform:scale(.982);filter:brightness(.96)}
+  .btn .ar{font-size:14px;line-height:1;opacity:.95}
+  .btn.b-weather{background:linear-gradient(95deg,#4d81d2,#3a67b4)}
+  .btn.b-schedule{background:linear-gradient(95deg,#c4518f,#a63a72)}
+  .btn.b-market{background:linear-gradient(95deg,#3f9a70,#2c7455)}
+  .btn.b-extra{background:linear-gradient(95deg,#c99034,#a3731f)}
+
+  .stamp{font-size:10.5px;color:var(--muted);line-height:1.7;margin:14px 4px 0;text-align:center}
+
+  /* ── 의약품 소식 카드(가로 꽉 참) ── */
+  .card.wide{grid-column:1/-1}
+  .c-med{background:linear-gradient(160deg,#f5f1ff 0%,#efe9fd 55%,#eae2fb 100%)}
+  @media (prefers-color-scheme: dark){.c-med{background:linear-gradient(160deg,#231e31 0%,#1e1a29 100%)}}
+  .btn.b-med{background:linear-gradient(95deg,#7d6bd4,#5f51ad)}
+
+  /* ── views ── */
+  .view[hidden]{display:none}
+  .view.narrow{max-width:720px;margin:0 auto}
+  .view-head{display:flex;align-items:center;gap:9px;margin:4px 2px 10px}
+  .view-head .em{font-size:20px;line-height:1}
+  .view-head h2{font-size:19px;font-weight:800;letter-spacing:-.03em;margin:0}
+  .view-sub{font-size:11.5px;color:var(--muted);margin:0 2px 12px;line-height:1.5}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:16px;box-shadow:var(--shadow)}
+  .panel + .panel{margin-top:13px}
+
+  /* ── detail content ── */
+  .src-line{font-size:10.5px;color:var(--muted);margin:0 0 12px;line-height:1.55}
+  .block-h{font-size:10.5px;font-weight:800;color:var(--muted);letter-spacing:.08em;margin:16px 0 9px}
+  .block-h:first-child{margin-top:0}
+  .block-h .seg{font-size:9.5px;font-weight:800;color:var(--muted);background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:1.5px 6px;margin-left:6px;letter-spacing:0;vertical-align:1px}
+  .areas{display:grid;grid-template-columns:1fr;gap:11px}
+  @media(min-width:700px){.areas{grid-template-columns:1fr 1fr;gap:13px}}
+  .area{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:12px 13px}
+  .area-h{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+  .area-n{font-size:13px;font-weight:800;letter-spacing:-.02em}
+  .tag{font-size:9.5px;font-weight:800;padding:2.5px 7px;border-radius:999px;background:var(--card);color:var(--muted);border:1px solid var(--line)}
+  .tag.here{background:var(--grass-soft);color:var(--grass-d);border-color:transparent}
+  .now{display:flex;align-items:flex-end;gap:10px}
+  .big{font-size:36px;font-weight:800;line-height:.94;letter-spacing:-.045em}
+  .big span{font-size:19px;font-weight:700;vertical-align:top;line-height:1.25}
+  .cond{font-size:13px;font-weight:800}
+  .feels{font-size:11px;color:var(--muted);font-weight:600}
+  .rng{font-size:11.5px;color:var(--ink-2);margin:4px 0 10px}
+  .rng .lo{color:var(--down);font-weight:800}
+  .rng .hi{color:var(--up);font-weight:800}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:9px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 7px;min-width:0}
+  .stat .k{font-size:9.5px;color:var(--muted);font-weight:700;white-space:nowrap}
+  .stat .v{font-size:12px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+  .stat .v small{font-size:9px;font-weight:700;color:var(--muted);margin-left:1px}
+  .air{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:9px 10px}
+  .air-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:9.5px;color:var(--muted);margin-bottom:6px}
+  .air-h b{font-size:11px;color:var(--ink-2);font-weight:800}
+  .pms{display:flex;gap:5px;flex-wrap:wrap}
+  .pm{flex:1 1 46%;display:flex;align-items:center;justify-content:space-between;gap:4px;background:var(--soft);border-radius:9px;padding:6px 7px;font-size:10px;color:var(--muted);font-weight:700;white-space:nowrap}
+  .pm b{font-size:12px;color:var(--ink);font-weight:800}
+  .grade{font-size:9.5px;font-weight:800;padding:2px 5px;border-radius:6px;background:var(--warn-soft);color:var(--warn)}
+  .grade.good{background:var(--mint-soft);color:var(--mint)}
+  .grade.mid{background:var(--sand-soft);color:var(--sand)}
+  .grade.bad{background:var(--warn-soft);color:var(--warn)}
+  .grade.na{background:var(--soft);color:var(--muted)}
+  .hrs{margin-top:14px}
+  .hrs-lbl{font-size:10.5px;color:var(--muted);font-weight:700;margin-bottom:7px}
+  .hrs-row{display:flex;gap:5px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .hrs-row::-webkit-scrollbar{display:none}
+  .hr{flex:0 0 auto;min-width:52px;text-align:center;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:7px 4px}
+  .hr .h{font-size:9.5px;color:var(--muted);font-weight:700}
+  .hr .t{font-size:13px;font-weight:800;margin:1px 0;letter-spacing:-.02em}
+  .hr .p{font-size:9px;color:var(--down);font-weight:800}
+  .days{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+  .days::-webkit-scrollbar{display:none}
+  .day{flex:1 0 60px;text-align:center;border:1px solid var(--line);border-radius:13px;padding:8px 4px;background:var(--soft)}
+  .day.today{border-color:#c5e3a2;background:var(--grass-soft)}
+  .day .dw{font-size:9.5px;font-weight:800;color:var(--muted)}
+  .day.today .dw{color:var(--grass-d)}
+  .day .ico{font-size:14px;line-height:1.35}
+  .day .tt{font-size:10.5px;font-weight:800;letter-spacing:-.02em}
+  .day .pp{font-size:9px;color:var(--down);font-weight:800}
+
+  .tl{list-style:none;margin:0;padding:0}
+  .tl li{position:relative;padding:0 0 14px 18px;border-left:2px solid var(--line);margin-left:4px}
+  .tl li:last-child{padding-bottom:0;border-left-color:transparent}
+  .tl li::before{content:"";position:absolute;left:-5.5px;top:3px;width:9px;height:9px;border-radius:50%;background:var(--card);border:2px solid var(--line-strong)}
+  .tl li.next::before{background:var(--grass);border-color:var(--grass);box-shadow:0 0 0 3px var(--grass-soft)}
+  .tl li.past::before{background:var(--line-strong);border-color:var(--line-strong)}
+  .ev-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:2px}
+  .ev-t{font-size:11.5px;font-weight:800;color:var(--ink-2);font-variant-numeric:tabular-nums}
+  .ev-n{font-size:13px;font-weight:800;letter-spacing:-.02em}
+  .ev-s{font-size:11px;color:var(--muted)}
+  .bdg{font-size:9.5px;font-weight:800;padding:2px 7px;border-radius:999px;letter-spacing:-.01em}
+  .bdg.next{background:var(--grass-soft);color:var(--grass-d)}
+  .bdg.past{background:var(--soft);color:var(--muted);border:1px solid var(--line)}
+
+  .qt{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+  .qt:last-of-type{border-bottom:0;padding-bottom:0}
+  .qt .nm{font-size:12.5px;font-weight:800;letter-spacing:-.02em}
+  .qt .nm small{display:block;font-size:9.5px;color:var(--muted);font-weight:700;letter-spacing:.02em}
+  .qt .vl{text-align:right;white-space:nowrap}
+  .qt .p{font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+  .qt .p span{font-size:10.5px;color:var(--muted);font-weight:700;margin-left:1px}
+  .qt .c{font-size:10.5px;font-weight:800;font-variant-numeric:tabular-nums}
+  .c.up{color:var(--up)} .c.dn{color:var(--down)}
+  .note{font-size:10.5px;color:var(--muted);line-height:1.65;margin:11px 0 0;padding-top:9px;border-top:1px dashed var(--line)}
+  .attrib{font-size:10px;color:var(--muted);line-height:1.8;margin-top:13px;padding-top:10px;border-top:1px dashed var(--line)}
+  .attrib a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+  .attrib .row2{display:block}
+  .soon{border:1.5px dashed var(--line-strong);border-radius:16px;padding:13px;background:var(--soft);text-align:center}
+  .soon .ic{font-size:22px;line-height:1.2}
+  .soon .pill{display:inline-block;font-size:9.5px;font-weight:800;color:var(--muted);background:var(--card);border:1px solid var(--line);padding:3px 8px;border-radius:999px;margin:5px 0 7px}
+  .soon-t{font-size:12.5px;font-weight:800;letter-spacing:-.02em;margin-top:6px}
+  .soon-s{font-size:10.5px;color:var(--muted);line-height:1.6;margin-top:4px}
+  .chips{list-style:none;display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin:8px 0 0;padding:0}
+  .chips li{font-size:9.5px;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:2.5px 8px;font-weight:700}
+
+  /* ── tab bar ── */
+  .tabbar{
+    position:fixed;left:50%;transform:translateX(-50%);
+    bottom:calc(10px + env(safe-area-inset-bottom));
+    width:min(460px,calc(100% - 24px));
+    display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:7px;
+    background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:26px;
+    box-shadow:0 14px 34px -14px rgba(60,40,20,.4), 0 1px 2px rgba(60,40,20,.08);
+    backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2);
+    z-index:60;
+  }
+  @media (prefers-color-scheme: dark){.tabbar{background:rgba(34,28,22,.9)}}
+  /* Netlify 무료 배지(우하단 고정)와 겹치지 않도록 좁은 화면에서는 탭 바를 조금 띄움 */
+  @media (max-width:800px){
+    .tabbar{bottom:calc(46px + env(safe-area-inset-bottom))}
+    body{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+  }
+  .tab{
+    border:0;background:transparent;font-family:inherit;cursor:pointer;
+    display:flex;flex-direction:column;align-items:center;gap:2px;
+    padding:8px 4px 7px;border-radius:20px;color:var(--muted);
+    font-size:10.5px;font-weight:800;letter-spacing:-.01em;transition:background .18s ease, color .18s ease;
+  }
+  .tab .ic{font-size:17px;line-height:1;filter:grayscale(.35);opacity:.85}
+  .tab.on{background:var(--grass-soft);color:var(--grass-d)}
+  .tab.on .ic{filter:none;opacity:1}
+
+  /* ── sheet ── */
+  .overlay{
+    position:fixed;inset:0;z-index:100;display:flex;align-items:flex-end;justify-content:center;
+    background:rgba(45,32,16,.34);backdrop-filter:blur(3px);
+    opacity:0;transition:opacity .2s ease;
+  }
+  .overlay[hidden]{display:none}
+  .overlay.on{opacity:1}
+  .sheet{
+    width:min(560px,100%);max-height:88vh;background:var(--card);
+    border-radius:26px 26px 0 0;display:flex;flex-direction:column;
+    box-shadow:0 -14px 44px -18px rgba(40,25,10,.55);
+    transform:translateY(22px);transition:transform .26s cubic-bezier(.22,.85,.28,1);
+  }
+  .overlay.on .sheet{transform:none}
+  @media(min-width:640px){.overlay{align-items:center}.sheet{border-radius:26px;max-height:84vh}.overlay.on .sheet{transform:none}}
+  .sheet-top{
+    display:flex;align-items:center;gap:8px;padding:15px 16px 12px;
+    border-bottom:1px solid var(--line);background:var(--card);
+    border-radius:26px 26px 0 0;flex:0 0 auto;
+  }
+  .sheet-top .em{font-size:16px;line-height:1}
+  .sheet-top h2{font-size:15px;font-weight:800;letter-spacing:-.02em;margin:0}
+  .sheet-x{
+    margin-left:auto;border:0;background:var(--soft);border:1px solid var(--line);
+    width:30px;height:30px;border-radius:50%;font-size:13px;color:var(--ink-2);
+    cursor:pointer;font-family:inherit;line-height:1;display:flex;align-items:center;justify-content:center;
+  }
+  .sheet-x:active{background:var(--line)}
+  .sheet-body{padding:15px 16px calc(20px + env(safe-area-inset-bottom));overflow-y:auto;-webkit-overflow-scrolling:touch}
+  body.locked{overflow:hidden}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">ㅍ</span>
+      <div>
+        <h1>팡팡팡 오피스</h1>
+        <p>아침 현황판 · 12월 7일 (월)</p>
+      </div>
+    </div>
+    <span class="live"><i aria-hidden="true"></i>LIVE · 12.07</span>
+  </header>
+
+  <!-- ═══════════ 홈 ═══════════ -->
+  <section class="view" id="view-home">
+    <div class="hero">
+      <img src="./banner.png" alt="팡팡팡 캐릭터가 햇살 드는 아늑한 원목 책상 앞에서 모니터를 보고 있는 모습" width="1200" height="800">
+      <div class="bubble">
+        <div class="bub-top"><span class="bub-mark" aria-hidden="true">ㅍ</span><b>팡팡팡</b></div>
+        <p>오늘 14° 하루 종일 비, 코스피 5,241<br>오전 9시부터 이슬비, 오후 2시부터 제대로 ☔</p>
+      </div>
+      <span class="hero-tag">대전 서구 · 유성구</span>
+    </div>
+
+    <div class="summary" role="list">
+      <div class="sum s1" role="listitem"><div class="v">14°</div><div class="l">오늘 날씨</div></div>
+      <div class="sum s2" role="listitem"><div class="v">1건</div><div class="l">오늘 일정</div></div>
+      <div class="sum s3" role="listitem"><div class="v">1,321원</div><div class="l">원·달러</div></div>
+      <div class="sum s4" role="listitem"><div class="v">5,241</div><div class="l">코스피</div></div>
+    </div>
+
+    <div class="cards">
+      <article class="card c-weather">
+        <div class="card-h"><span class="em">🌧️</span><span class="tt">날씨 · 미세먼지</span><span class="badge warn">비 100% · 오후부터</span></div>
+        <div class="card-b">
+          <div class="row"><span class="k">지금</span><span class="v">12° 흐림</span></div>
+          <div class="row"><span class="k">최저 / 최고</span><span class="v">12° / 14°</span></div>
+          <div class="line">서구 <b>PM2.5 3 좋음</b> · 유성 <b>PM2.5 1 좋음</b></div>
+        </div>
+        <button class="btn b-weather" data-sheet="weather"><span>상세 보기</span><span class="ar" aria-hidden="true">→</span></button>
+      </article>
+
+      <article class="card c-schedule">
+        <div class="card-h"><span class="em">📅</span><span class="tt">오늘 일정</span><span class="badge mint">1건</span></div>
+        <div class="card-b">
+          <div class="row"><span class="k">오늘</span><span class="v">개인 일정 1건</span></div>
+          <div class="row"><span class="k">네이버 캘린더</span><span class="v">7일간 0건</span></div>
+          <div class="line"><b>12/10 · 12/11</b> 비공개 일정 · <b>12/7</b> 대설</div>
+        </div>
+        <button class="btn b-schedule" data-sheet="schedule"><span>상세 보기</span><span class="ar" aria-hidden="true">→</span></button>
+      </article>
+
+      <article class="card c-market">
+        <div class="card-h"><span class="em">📈</span><span class="tt">환율 · 증시</span><span class="badge warn">09:00 개장 전 · 12/4 마감</span></div>
+        <div class="card-b">
+          <div class="row"><span class="k">원·달러</span><span class="v dn">1,321.00 ▼0.38%</span></div>
+          <div class="row"><span class="k">코스피</span><span class="v dn">5,241.55 ▼5.01%</span></div>
+          <div class="row"><span class="k">SK하이닉스</span><span class="v dn">125만3천 ▼6.28%</span></div>
+          <div class="us-block">
+            <div class="us-h"><span class="flag" aria-hidden="true">🇺🇸</span><span>미국증시</span><span class="seg2">12/4 마감 · 12/7 23:30 개장</span></div>
+            <div class="us-grid">
+              <div class="us-t"><div class="k">나스닥</div><div class="p">24,186.78</div><div class="c dn">▼ 2.37%</div></div>
+              <div class="us-t"><div class="k">S&amp;P 500</div><div class="p">7,297.07</div><div class="c dn">▼ 1.47%</div></div>
+              <div class="us-t"><div class="k">다우</div><div class="p">50,760.79</div><div class="c dn">▼ 0.77%</div></div>
+              <div class="us-t"><div class="k">필라델피아 반도체</div><div class="p">9,362.48</div><div class="c dn">▼ 6.40%</div></div>
+            </div>
+          </div>
+        </div>
+        <button class="btn b-market" data-sheet="market"><span>상세 보기</span><span class="ar" aria-hidden="true">→</span></button>
+      </article>
+
+      <article class="card c-extra">
+        <div class="card-h"><span class="em">🎁</span><span class="tt">체험단 · 스토어</span><span class="badge sand">준비 중</span></div>
+        <div class="card-b">
+          <div class="row"><span class="k">체험단</span><span class="v">연결 전</span></div>
+          <div class="row"><span class="k">스토어</span><span class="v">연결 전</span></div>
+          <div class="line">플랫폼을 알려주시면 <b>신규 모집·주문</b>이 자동으로 채워져요</div>
+        </div>
+        <button class="btn b-extra" data-sheet="extra"><span>상세 보기</span><span class="ar" aria-hidden="true">→</span></button>
+      </article>
+    </div>
+
+    <p class="stamp">기준 12.07 07:50 · 날씨 Apple Weather / 미세먼지 AirKorea / 일정 네이버 캘린더(12/7 07:50 조회) / 환율·증시는 항목별 표기</p>
+  </section>
+
+  <!-- ═══════════ 일정 ═══════════ -->
+  <section class="view narrow" id="view-schedule" hidden>
+    <div class="view-head"><span class="em">📅</span><h2>오늘 일정</h2></div>
+    <p class="view-sub">2026년 12월 7일 월요일 · 네이버 캘린더 (공개용 비식별)</p>
+    <div class="panel" id="schedulePanel"></div>
+  </section>
+
+  <!-- ═══════════ 시세 ═══════════ -->
+  <section class="view narrow" id="view-market" hidden>
+    <div class="view-head"><span class="em">📈</span><h2>환율 · 증시</h2></div>
+    <p class="view-sub">2026년 12월 7일 월요일 · 원문 출처는 각 항목에 표기</p>
+    <div class="panel" id="marketPanel"></div>
+  </section>
+
+</div>
+
+<nav class="tabbar" aria-label="화면 전환">
+  <button class="tab on" data-view="home"><span class="ic" aria-hidden="true">🏠</span><span>홈</span></button>
+  <button class="tab" data-view="schedule"><span class="ic" aria-hidden="true">📅</span><span>일정</span></button>
+  <button class="tab" data-view="market"><span class="ic" aria-hidden="true">📈</span><span>시세</span></button>
+</nav>
+
+<div class="overlay" id="overlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-top">
+      <span class="em" id="sheetEm" aria-hidden="true">🌤️</span>
+      <h2 id="sheetTitle">상세 보기</h2>
+      <button class="sheet-x" id="sheetX" aria-label="닫기">✕</button>
+    </div>
+    <div class="sheet-body" id="sheetBody"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ─────────── 데이터 · 2026-12-07 07:50 기준 검증값 ─────────── */
+  var AREAS = [
+    {
+      name: "대전 서구", tag: "서구 일대", here: true,
+      temp: "12", cond: "흐림", feels: "체감 10° · 습도 87%",
+      lo: "12", hi: "14", rng: "비 · 강수확률 100%",
+      stats: [["강수확률","100","%"],["바람","동 13","km/h"],["자외선","0","· 약함"],["일출","07:28",""],["일몰","17:15",""],["습도","87","%"]],
+      station: "정림동 측정소 · 3.4km · 07:00", pm10: 6, pm10g: "좋음", pm25: 3, pm25g: "좋음", fc: "PM10 좋음 / PM2.5 좋음(1시간)"
+    },
+    {
+      name: "대전 유성구", tag: "유성구청 일대", here: false,
+      temp: "12", cond: "흐림", feels: "체감 12° · 습도 93%",
+      lo: "12", hi: "14", rng: "비 · 강수확률 100%",
+      stats: [["강수확률","100","%"],["바람","동 13","km/h"],["자외선","0","· 약함"],["일출","07:28",""],["일몰","17:15",""],["습도","86","%"]],
+      station: "노은동 측정소 · 1.6km · 07:00", pm10: 3, pm10g: "좋음", pm25: 1, pm25g: "좋음", fc: "PM10 좋음 / PM2.5 좋음(1시간)"
+    }
+  ];
+
+  var HOURS = [["08시","12°","1%"],["09시","13°","31%"],["10시","13°","31%"],["11시","14°","35%"],["12시","14°","44%"],["13시","14°","56%"],["14시","14°","73%"],["15시","14°","85%"],["16시","13°","91%"],["17시","13°","91%"],["18시","13°","90%"],["19시","13°","89%"],["20시","13°","88%"],["21시","13°","83%"],["22시","13°","71%"],["23시","13°","63%"]];
+
+  var DAYS = [
+    ["월 12/7","🌧️","14° / 12°","100%",true],
+    ["화 12/8","🌧️","13° / 9°","98%",false],
+    ["수 12/9","🌧️","10° / 6°","97%",false],
+    ["목 12/10","🌦️","8° / 5°","88%",false],
+    ["금 12/11","🌦️","9° / 4°","55%",false]
+  ];
+
+  var FX = [
+    { nm: "미국 USD", sub: "1달러", p: "1,321.00", unit: "원", c: "▼ 5.10 · -0.38%", live: "주간 1,322.70 · 야간 1,318.20", dir: "dn" },
+    { nm: "일본 JPY", sub: "100엔", p: "820.90", unit: "원", c: "▼ 3.94 · -0.48%", live: "", dir: "dn" },
+    { nm: "유로 EUR", sub: "1유로", p: "1,428.93", unit: "원", c: "▼ 8.30 · -0.58%", live: "", dir: "dn" }
+  ];
+
+  var IDX_KR = [
+    { nm: "코스피", sub: "KOSPI · 12/4 종가", p: "5,241.55", c: "▼ 276.72 · -5.01%", dir: "dn" },
+    { nm: "코스닥", sub: "KOSDAQ · 12/4 종가", p: "711.39", c: "▼ 44.74 · -5.92%", dir: "dn" }
+  ];
+
+  var IDX_US = [
+    { nm: "나스닥", sub: "NASDAQ · 12/4(현지) 마감", p: "24,186.78", c: "▼ 586.24 · -2.37%", dir: "dn" },
+    { nm: "S&amp;P 500", sub: "12/4(현지) 마감", p: "7,297.07", c: "▼ 108.91 · -1.47%", dir: "dn" },
+    { nm: "다우", sub: "DJIA · 12/4(현지) 마감", p: "50,760.79", c: "▼ 396.08 · -0.77%", dir: "dn" },
+    { nm: "필라델피아 반도체", sub: "SOX · 12/4(현지) 마감", p: "9,362.48", c: "▼ 6.40%", dir: "dn" }
+  ];
+
+  var HX = {
+    nm: "SK하이닉스", sub: "000660 · KOSPI · 12/4 종가",
+    p: "1,253,000", c: "▼ 84,000 · -6.28%", dir: "dn",
+    rows: [
+      ["시가 / 고가", "1,387,000 / 1,431,000원"],
+      ["저가 / 전일 종가", "1,245,000 / 1,337,000원"],
+      ["거래량 · 거래대금", "약 554만주 · 7조4,327억원"],
+      ["외국인 / 기관", "-7,991억 / +749억 (기관 순매수 전환)"],
+      ["개인 / 20일 외국인", "-2,153억 / 누적 -9,480억"],
+      ["나스닥 ADR(SKHY)", "132.32달러 · -5.77%"]
+    ],
+    note: "12/4 SK하이닉스는 6.28% 내린 125만3천원에 마감했습니다. 장 초반 1,431,000원까지 올랐다가 오픈AI 매출 둔화 보도로 반도체 투자심리가 식으면서 1,245,000원까지 밀렸어요. 외국인은 7,991억원 순매도(2일 연속)로 돌아섰고 기관은 749억원 순매수, 개인은 2,153억원 순매도였습니다. 같은 날 미국 자회사 솔리다임이 뉴욕주 마시 낸드플래시 공장(450억달러·약 59조원 규모) 계획을 철회했다는 로이터 보도까지 나왔습니다. 미국의 대중 장비 수출 승인 지연과 낸드 업황 둔화가 배경으로, 회사는 ‘구체적으로 확정된 계획은 없다’고 밝혔어요. ADR·야간 흐름은 참고 지표일 뿐입니다."
+  };
+
+  /* ─────────── 상세 HTML ─────────── */
+  function gcls(g) {
+    if (g === "좋음") return "good";
+    if (g === "나쁨" || g === "매우나쁨") return "bad";
+    if (g === "보통") return "mid";
+    return "na";
+  }
+
+  function areaHTML(a) {
+    var stats = a.stats.map(function (s) {
+      return '<div class="stat"><div class="k">' + s[0] + '</div><div class="v">' + s[1] +
+        (s[2] ? '<small>' + s[2] + '</small>' : '') + '</div></div>';
+    }).join('');
+    return '<div class="area">' +
+      '<div class="area-h"><span class="area-n">' + a.name + '</span>' +
+      '<span class="tag' + (a.here ? ' here' : '') + '">' + a.tag + '</span></div>' +
+      '<div class="now"><div class="big">' + a.temp + '<span>°</span></div>' +
+      '<div><div class="cond">' + a.cond + '</div><div class="feels">' + a.feels + '</div></div></div>' +
+      '<div class="rng"><span class="lo">최저 ' + a.lo + '°</span> / <span class="hi">최고 ' + a.hi + '°</span> · ' + a.rng + '</div>' +
+      '<div class="stats">' + stats + '</div>' +
+      '<div class="air">' +
+        '<div class="air-h"><b>미세먼지</b><span>' + a.station + '</span></div>' +
+        '<div class="pms">' +
+          '<div class="pm"><span>PM10</span><span><b>' + a.pm10 + '</b> ㎍/㎥</span><span class="grade ' + gcls(a.pm10g) + '">' + a.pm10g + '</span></div>' +
+          '<div class="pm"><span>PM2.5</span><span><b>' + a.pm25 + '</b> ㎍/㎥</span><span class="grade ' + gcls(a.pm25g) + '">' + a.pm25g + '</span></div>' +
+        '</div>' +
+        '<div class="air-h" style="margin:7px 0 0"><span>AirKorea 등급 · ' + a.fc + '</span></div>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function weatherHTML() {
+    var areas = AREAS.map(areaHTML).join('');
+    var hours = HOURS.map(function (h) {
+      return '<div class="hr"><div class="h">' + h[0] + '</div><div class="t">' + h[1] + '</div><div class="p">' + h[2] + '</div></div>';
+    }).join('');
+    var days = DAYS.map(function (d) {
+      return '<div class="day' + (d[4] ? ' today' : '') + '"><div class="dw">' + d[0] + '</div>' +
+        '<div class="ico">' + d[1] + '</div><div class="tt">' + d[2] + '</div><div class="pp">' + d[3] + '</div></div>';
+    }).join('');
+    return '<p class="src-line">Apple Weather · 2026-12-07 07:50 조회 / 미세먼지는 AirKorea 시간평균(07:00 관측)</p>' +
+      '<div class="areas">' + areas + '</div>' +
+      '<div class="hrs"><div class="hrs-lbl">앞으로의 기온 · 강수확률 (서구 기준)</div><div class="hrs-row">' + hours + '</div></div>' +
+      '<div class="hrs"><div class="hrs-lbl">5일 예보 · 최고 / 최저</div><div class="days">' + days + '</div></div>' +
+      '<div class="attrib">' +
+        '<span class="row2"><a href="https://developer.apple.com/weatherkit/data-source-attribution/"><span style="font-family:\'Apple Symbols\',\'SF Pro\',-apple-system,sans-serif">&#xF8FF;</span> Weather</a></span>' +
+        '<span class="row2"><a href="https://www.airkorea.or.kr/">AirKorea · 한국환경공단</a></span>' +
+      '</div>';
+  }
+
+  function scheduleHTML() {
+    return '<div class="block-h">오늘 · 12월 7일 (월)</div>' +
+      '<div class="soon"><div class="ic">🗓️</div><div class="pill">개인 일정 1건</div>' +
+        '<div class="soon-t">오늘은 오후에 개인 일정 한 건이 있어요</div>' +
+        '<div class="soon-s">오전 9시부터 이슬비, 오후 2시부터는 비가 제대로 와요(강수확률 73%). 외출하실 때 우산 챙기세요.</div></div>' +
+      '<div class="block-h">다가오는 7일 <span class="seg">12/7 확인분</span></div>' +
+      '<ul class="tl">' +
+        '<li><div class="ev-top"><span class="ev-t">12/7 (월) · 종일</span><span class="bdg">24절기</span></div>' +
+          '<div class="ev-n">대설</div></li>' +
+        '<li><div class="ev-top"><span class="ev-t">12/10 (목) 11:05 – 12:05</span><span class="bdg">개인 일정</span></div>' +
+          '<div class="ev-n">비공개 일정</div></li>' +
+        '<li><div class="ev-top"><span class="ev-t">12/11 (금) 13:00 – 14:00</span><span class="bdg">개인 일정</span></div>' +
+          '<div class="ev-n">비공개 일정</div></li>' +
+      '</ul>' +
+      '<p class="note">개인정보 보호를 위해 공개 사이트에는 일정 제목 없이 시간대만 표시하고, 상세 일정 제목은 피클 앱 안의 미니앱 현황판에서 확인하실 수 있어요. 7일 일정은 12/7 네이버 캘린더 조회분과 12/4에 확인된 내용입니다.</p>';
+  }
+
+  function marketHTML() {
+    function quote(items, unit) {
+      return items.map(function (q) {
+        return '<div class="qt"><div class="nm">' + q.nm + '<small>' + q.sub + '</small></div>' +
+          '<div class="vl"><div class="p">' + q.p + (unit ? '<span>' + unit + '</span>' : '') + '</div>' +
+          '<div class="c ' + q.dir + '">' + q.c + '</div></div></div>';
+      }).join('');
+    }
+    // 환율 라인은 장중 은행 고시(부산은행)를 괄호로 덧붙임
+    var fx = FX.map(function (q) {
+      return '<div class="qt"><div class="nm">' + q.nm + '<small>' + q.sub + '</small></div>' +
+        '<div class="vl"><div class="p">' + q.p + '<span>원</span></div>' +
+        '<div class="c ' + q.dir + '">' + q.c + (q.live ? ' <span style="color:var(--muted);font-weight:700">(' + q.live + ')</span>' : '') + '</div></div></div>';
+    }).join('');
+    return '<p class="src-line">한국수출입은행 매매기준율(12/4 고시) · 괄호는 서울 외환시장 12/4 주간 종가와 12/5 야간 종가</p>' +
+      '<div class="block-h">환율</div>' + fx +
+      '<p class="note">12/4 고시 매매기준율은 달러 1,321.00원(-5.10), 100엔 820.90원(-3.94), 유로 1,428.93원(-8.30)으로 세 통화 모두 내렸어요(원화 강세). 12/5(토)~6(일)은 주말 휴장이라 새 고시가 없어 12/4 고시가 그대로 적용되고, 12/7(월) 09:00 개장 뒤에 새 고시가 나옵니다. 서울 외환시장 원·달러는 12/4 주간 거래를 1,322.70원에 마감했고, 12/5 새벽 야간거래는 미국 11월 고용이 예상과 달리 6천명 줄었다는 발표로 달러가 약해지며 1,318.20원(주간 종가 대비 4.50원↓)에 끝났습니다. 오늘 09:00 개장 전이라 국내 환율·증시는 아직 새 시세가 없어요. 매매기준율은 전 영업일 거래 가중평균이라 실제 환전 시에는 은행 스프레드가 붙습니다.</p>' +
+      '<div class="block-h">한국 증시 <span class="seg">12/4 종가</span></div>' +
+      '<p class="src-line" style="margin-bottom:8px">국내는 12/4 정규장 종가 · 12/5~6 주말 휴장, 다음 개장 12/7(월) 09:00 (개장 전)</p>' +
+      quote(IDX_KR, '') +
+      '<div class="block-h">미국 증시 <span class="seg">12/4(현지) 마감</span></div>' +
+      '<p class="src-line" style="margin-bottom:8px">나스닥 · S&amp;P 500 · 다우 · 필라델피아 반도체 모두 12/4(현지) 뉴욕 마감 · 12/5~6 주말 휴장, 다음 개장 12/7(월) 23:30 한국시간 (개장 전)</p>' +
+      quote(IDX_US, '') +
+      '<p class="note">코스피는 12/4 5.01% 급락한 5,241.55로 7거래일 만에 랠리를 멈췄습니다. 장 초반 5,682.55까지 오르며 5,600선을 넘었지만 점심 무렵 오픈AI 매출 둔화 보도로 돌아서 5,200대까지 밀렸고 매도 사이드카까지 발동됐어요. 코스닥은 5.92% 내린 711.39(오후 2시 13분 사이드카), 외국인은 6거래일 만에 순매도로 돌아서 9,264억원 매도 우위였습니다. 간밤 뉴욕도 오픈AI 4분기 매출이 내부 목표를 20%가량 밑돌았다는 보도와 엔비디아 분기보고서 제출 지연 우려에 AI주가 급락해 나스닥 2.37%·S&amp;P 500 1.47%·다우 0.77% 내렸고, 필라델피아 반도체지수는 6.40% 빠진 9,362.48로 하루 만에 1만선을 내줬습니다. 12/5~6은 휴장이라 위 수치는 12/4 종가 그대로이고, 다음 거래일은 12/7(월)로 국내는 09:00, 미국은 23:30(한국시간)에 개장합니다.</p>' +
+      '<div class="block-h">SK하이닉스 <span class="seg">12/4 종가</span></div>' +
+      '<div class="qt"><div class="nm">' + HX.nm + '<small>' + HX.sub + '</small></div>' +
+        '<div class="vl"><div class="p">' + HX.p + '<span>원</span></div><div class="c ' + HX.dir + '">' + HX.c + '</div></div></div>' +
+      HX.rows.map(function (r) {
+        return '<div class="row" style="padding:8px 0;border-bottom:1px solid var(--line)"><span class="k">' + r[0] + '</span><span class="v">' + r[1] + '</span></div>';
+      }).join('') +
+      '<p class="note">' + HX.note + '</p>';
+  }
+
+  function extraHTML() {
+    return '<div class="block-h">체험단 <span class="seg">추후 연동 예정</span></div>' +
+      '<div class="soon"><div class="ic">🧩</div><div class="pill">준비 중</div>' +
+        '<div class="soon-t">아직 연결된 체험단 플랫폼이 없어요</div>' +
+        '<div class="soon-s">플랫폼 연결 시 신규 모집·선정 결과·마감 임박 체험단이 이 자리에 자동으로 정리됩니다.</div>' +
+        '<ul class="chips"><li>레뷰</li><li>디너의여왕</li><li>강남맛집</li><li>기타</li></ul></div>' +
+      '<div class="block-h">내 스토어 <span class="seg">추후 연동 예정</span></div>' +
+      '<div class="soon"><div class="ic">📦</div><div class="pill">준비 중</div>' +
+        '<div class="soon-t">아직 연결된 스토어가 없어요</div>' +
+        '<div class="soon-s">스토어 연결 시 어제 매출·신규 주문·답변 대기 문의·재고 알림이 이 자리에 자동으로 표시됩니다.</div>' +
+        '<ul class="chips"><li>스마트스토어</li><li>쿠팡</li><li>자사몰</li></ul></div>' +
+      '<p class="note">플랫폼을 알려주시면 다음 브리핑부터 실제 숫자로 채워 드릴게요.</p>';
+  }
+
+  var SHEETS = {
+    weather:  { em: "🌤️", title: "날씨 · 미세먼지", html: weatherHTML },
+    schedule: { em: "📅", title: "오늘 일정", html: scheduleHTML },
+    market:   { em: "📈", title: "환율 · 증시", html: marketHTML },
+    extra:    { em: "🎁", title: "체험단 · 스토어", html: extraHTML }
+  };
+
+  /* ─────────── 시트 ─────────── */
+  var overlay = document.getElementById("overlay");
+  var sheetBody = document.getElementById("sheetBody");
+  var sheetTitle = document.getElementById("sheetTitle");
+  var sheetEm = document.getElementById("sheetEm");
+  var lastFocus = null;
+
+  function openSheet(id) {
+    var s = SHEETS[id];
+    if (!s) return;
+    lastFocus = document.activeElement;
+    sheetEm.textContent = s.em;
+    sheetTitle.textContent = s.title;
+    sheetBody.innerHTML = s.html();
+    sheetBody.scrollTop = 0;
+    overlay.hidden = false;
+    document.body.classList.add("locked");
+    requestAnimationFrame(function () { overlay.classList.add("on"); });
+    document.getElementById("sheetX").focus({ preventScroll: true });
+  }
+
+  function closeSheet() {
+    if (overlay.hidden) return;
+    overlay.classList.remove("on");
+    document.body.classList.remove("locked");
+    setTimeout(function () {
+      overlay.hidden = true;
+      sheetBody.innerHTML = "";
+      if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+    }, 210);
+  }
+
+  document.getElementById("sheetX").addEventListener("click", closeSheet);
+  overlay.addEventListener("click", function (e) { if (e.target === overlay) closeSheet(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeSheet(); });
+
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-sheet]");
+    if (b) openSheet(b.getAttribute("data-sheet"));
+  });
+
+  /* ─────────── 탭 ─────────── */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+  var views = {
+    home: document.getElementById("view-home"),
+    schedule: document.getElementById("view-schedule"),
+    market: document.getElementById("view-market")
+  };
+
+  document.getElementById("schedulePanel").innerHTML = scheduleHTML();
+  document.getElementById("marketPanel").innerHTML = marketHTML();
+
+  function showView(name) {
+    Object.keys(views).forEach(function (k) {
+      views[k].hidden = (k !== name);
+    });
+    tabs.forEach(function (t) {
+      var on = t.getAttribute("data-view") === name;
+      t.classList.toggle("on", on);
+      t.setAttribute("aria-current", on ? "page" : "false");
+    });
+    closeSheet();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  tabs.forEach(function (t) {
+    t.addEventListener("click", function () { showView(t.getAttribute("data-view")); });
+  });
+})();
+</script>
+</body>
+</html>
