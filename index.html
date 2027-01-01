@@ -53,7 +53,7 @@
       --shadow-soft:0 1px 2px rgba(0,0,0,.35), 0 10px 22px -18px rgba(0,0,0,.8);
     }
   }
-  html{-webkit-text-size-adjust:100%}
+  html{-webkit-text-size-adjust:100%;overflow-x:hidden}
   body{
     margin:0;
     font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic","Segoe UI",Roboto,sans-serif;
@@ -64,7 +64,7 @@
     background-attachment:fixed;
     color:var(--ink); line-height:1.5; -webkit-font-smoothing:antialiased;
     padding:max(16px, env(safe-area-inset-top)) 14px calc(104px + env(safe-area-inset-bottom));
-    word-break:keep-all; overflow-wrap:break-word;
+    word-break:keep-all; overflow-wrap:break-word; overflow-x:hidden;
   }
   .wrap{max-width:760px;margin:0 auto}
   @media(min-width:900px){.wrap{max-width:1000px}}
@@ -139,7 +139,7 @@
   @media(min-width:520px){.cards{grid-template-columns:1fr 1fr;gap:14px}}
   @media(min-width:900px){.cards{grid-template-columns:1fr 1fr}}
   .card{
-    position:relative;display:flex;flex-direction:column;gap:10px;
+    position:relative;display:flex;flex-direction:column;gap:10px;min-width:0;overflow:hidden;
     border-radius:24px;padding:15px 15px 14px;
     border:1px solid var(--card-brd);box-shadow:var(--shadow);
   }
@@ -147,11 +147,11 @@
   .c-schedule{background:var(--g-schedule)}
   .c-market{background:var(--g-market)}
   .c-extra{background:var(--g-extra)}
-  .card-h{display:flex;align-items:center;gap:7px;min-width:0}
+  .card-h{display:flex;flex-wrap:wrap;align-items:center;gap:7px;row-gap:5px;min-width:0}
   .card-h .em{font-size:15px;line-height:1}
   .card-h .tt{font-size:14.5px;font-weight:800;letter-spacing:-.025em;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .badge{
-    margin-left:auto;flex:0 0 auto;font-size:10px;font-weight:800;letter-spacing:-.01em;
+    margin-left:auto;flex:0 1 auto;max-width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere;text-align:left;line-height:1.25;font-size:10px;font-weight:800;letter-spacing:-.01em;
     padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.9);color:var(--muted);border:1px solid rgba(255,255,255,.9);
   }
   @media (prefers-color-scheme: dark){.badge{background:rgba(0,0,0,.28);border-color:rgba(255,255,255,.08);color:var(--ink-2)}}
@@ -400,7 +400,7 @@
 
     <div class="cards">
             <article class="card c-weather">
-        <div class="card-h"><span class="em">🌦️</span><span class="tt">날씨 · 미세먼지</span><span class="badge warn">한파 · -9°/-4° · 밤 눈 · 미세먼지 보통(서구 1h 나쁨)</span></div>
+        <div class="card-h"><span class="em">🌦️</span><span class="tt">날씨 · 미세먼지</span><span class="badge warn">한파 · -9°/-4° · 보통</span></div>
         <div class="card-b">
           <div class="row"><span class="k">지금</span><span class="v">-9° 대체로 흐림 (체감 -17°)</span></div>
           <div class="row"><span class="k">최저 / 최고</span><span class="v">-9° / -4°</span></div>
@@ -411,7 +411,7 @@
       </article>
 
       <article class="card c-schedule">
-        <div class="card-h"><span class="em">📅</span><span class="tt">오늘 일정</span><span class="badge rose">일정 1건 (12/29 15:23 확인분)</span></div>
+        <div class="card-h"><span class="em">📅</span><span class="tt">오늘 일정</span><span class="badge rose">1건 · 12/29 확인분</span></div>
         <div class="card-b">
           <div class="row"><span class="k">오늘</span><span class="v">일정 1건 (공휴일 1)</span></div>
           <div class="row"><span class="k">다가오는 7일</span><span class="v">일정 3건 (절기 1 · 개인 2)</span></div>
@@ -422,7 +422,7 @@
       </article>
 
             <article class="card c-market">
-        <div class="card-h"><span class="em">📈</span><span class="tt">환율 · 증시</span><span class="badge mint">환율 12/31 종가 · 증시 12/30 마감 · 1/1 신정 휴장</span></div>
+        <div class="card-h"><span class="em">📈</span><span class="tt">환율 · 증시</span><span class="badge mint">12/30 마감 · 1/1 휴장</span></div>
         <div class="card-b">
           <div class="row"><span class="k">원·달러 (12/31 종가)</span><span class="v dn">1,325.9원 ▼7.1</span></div>
           <div class="row"><span class="k">코스피</span><span class="v dn">5,177.80 ▼1.16%</span></div>
@@ -456,7 +456,7 @@
       </article>
 
             <article class="card c-med wide">
-        <div class="card-h"><span class="em">💊</span><span class="tt">의약품 회수 · 행정처분</span><span class="badge warn">12/31~1/1 신규 의약품 회수 없음 · 혈당측정기 4개사 회수 · 약사법 12/31 본회의 미처리</span></div>
+        <div class="card-h"><span class="em">💊</span><span class="tt">의약품 회수 · 행정처분</span><span class="badge warn">신규 회수 없음 · 혈당측정기 4개사</span></div>
         <div class="card-b">
           <div class="row"><span class="k">신규 회수 (12/31~1/1 07:56)</span><span class="v">없음 — 의약품안전나라 최신은 12/29 성원제약 키와어린이농축가글액(제조번호 12개)·키와고체치약(4개) 회수 확대(외부 포장 미기재)</span></div>
           <div class="row"><span class="k">한약재 회수 (12/31 약사회 공지)</span><span class="v">현진제약 현진백강잠 — 품질부적합으로 판매중지·회수·폐기 (대한약사회 12/28 공문)</span></div>
